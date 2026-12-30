@@ -82,8 +82,15 @@ if(!calm){const say=$('.say'),over=$('.over'),meet=$('.meet');$$('.t',say).forEa
 const facts={plants:['--peach','Colon Reset blends 10 botanicals, including aloe vera, ginger and dandelion root.',-2.39],enzymes:['--lime','Digestive Enzymes combines 8 enzymes with minerals for heavy meals. Coming soon.',0],bacteria:['--lavender','3-in-1 Biotic brings pre, pro and postbiotics together, with 65 billion CFU. Coming soon.',-.115],vegan:['#a9d79f','All three formulas are vegan and formulated in the UK.',-.115],gentle:['#ed9a6a','Colon Reset is made without harsh laxatives, so there is no rush to the toilet.',-2.87]};
 const say=$('#say');
 const caps=$$('.cap').map(c=>{const k=c.dataset.c,[col,txt]=facts[k],b=el('button','',`<i style="--c:${col[0]==='#'?col:`var(${col})`}"><svg><use href="#plus"/></svg></i><span aria-hidden="true">${txt}</span><img src="img/c-${k}.webp" alt="">`);c.append(b);b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Show a fact about '+k);return{c,b,k,txt}});
-let cur=null,ct;const setCap=o=>{clearTimeout(ct);cur=o;say.classList.toggle('has',!!o);caps.forEach(p=>{const on=p===o;p.c.classList.toggle('on',on);p.b.setAttribute('aria-expanded',on);p.b.setAttribute('aria-label',on?p.txt:'Show a fact about '+p.k);if(on){const w=Math.min(570,innerWidth-32),x=p.c.getBoundingClientRect().left,want=x+facts[p.k][2]*parseFloat(getComputedStyle(say).fontSize);p.c.style.setProperty('--w',w+'px');p.c.style.setProperty('--l',Math.max(16,Math.min(want,document.documentElement.clientWidth-w-16))-x+'px')}})};
-caps.forEach(p=>{p.b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(ct);if(cur!==p)ct=setTimeout(()=>setCap(p),cur?140:40)}});
+/* measure each pill and its open card, so the window can glide between the two */
+const fit=()=>{const em=parseFloat(getComputedStyle(say).fontSize),vw=document.documentElement.clientWidth,phone=vw<=900,w=Math.min(570,vw-32),sw=w-(phone?200:210);
+ caps.forEach(p=>{const s=p.c.style;s.setProperty('--sw',sw+'px');const r=p.c.getBoundingClientRect(),h=Math.max(phone?92:86,$('span',p.b).offsetHeight+28),l=Math.max(16,Math.min(r.left+facts[p.k][2]*em,vw-w-16))-r.left,x=-l;
+  Object.entries({w,h,l,t:(r.height-h)/2,ct:(h-r.height)/2,cl:x,cr:w-x-r.width,ix:x+r.width/2-72,sx:36-r.width/4,mx:x+r.width*.75-(w-49)}).forEach(([k,v])=>s.setProperty('--'+k,v.toFixed(2)+'px'));s.setProperty('--ms',Math.max(r.height/h,(r.width/2+2)/98).toFixed(4))})};
+new ResizeObserver(fit).observe(say);addEventListener('resize',fit);document.fonts?.ready.then(fit);fit();
+let cur=null,ct;const setCap=o=>{clearTimeout(ct);if(o===cur)return;const was=cur;cur=o;say.classList.toggle('has',!!o);
+ caps.forEach(p=>{const on=p===o;if(on){clearTimeout(p.t);p.c.classList.remove('out')}else if(p===was){p.c.classList.add('out');clearTimeout(p.t);p.t=setTimeout(()=>p.c.classList.remove('out'),720)}
+  p.c.classList.toggle('on',on);p.b.setAttribute('aria-expanded',on);p.b.setAttribute('aria-label',on?p.txt:'Show a fact about '+p.k)})};
+caps.forEach(p=>{p.b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(ct);if(cur!==p)ct=setTimeout(()=>setCap(p),cur?140:80)}});
  p.b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){clearTimeout(ct);ct=setTimeout(()=>setCap(null),160)}});
  p.b.addEventListener('click',()=>setCap(cur===p?null:p))});
 document.addEventListener('pointerdown',e=>{if(cur&&!cur.c.contains(e.target))setCap(null)});
