@@ -398,7 +398,9 @@ function start() {
   once('.plants', .95, gsap.from('.bed > h2, .bed > .intro', { y: 28, opacity: 0, duration: .6, stagger: .06, ease: 'power3.out' }));
   [0, 4].forEach(i => once(`.bed li:nth-child(${i + 1})`, 1, gsap.fromTo(bed.slice(i, i + 4), { '--g': 0 }, { '--g': 1, duration: .5, stagger: .04, ease: 'power2.out' })));
   once('.time', 0.55, gsap.from('.days > h2, .days > .intro', { y: 28, opacity: 0, duration: 1.7, stagger: .12, ease: 'power3.out' }));
-  once('.shop', 0.6, gsap.from('.deal .buy > *', { y: 28, opacity: 0, duration: 1.6, stagger: .09, ease: 'power3.out', clearProps: 'opacity,transform' }));
+  /* shop: each piece appears by itself, quickly, as soon as it comes into view. The gifts box has its own css fade (for One-Time), which is off meanwhile, as it slowed this one down */
+  gsap.set('.deal .gifts', { transition: 'none' });
+  $$('.deal .buy > *').forEach((el, i) => once(`.deal .buy > :nth-child(${i + 1})`, 1, gsap.from(el, { y: 20, opacity: 0, duration: .5, ease: 'power2.out', clearProps: 'opacity,transform,transition' })));
   once('footer', 0.6, gsap.from('.panel > h2, .panel > .mail, .cols div', { y: 28, opacity: 0, duration: 1.6, stagger: .09, ease: 'power3.out' }));
   once('.giant', 0.78, gsap.from('.giant path', { y: 41, duration: 2, stagger: .09, ease: 'expo.out' }));
   once('.giant', 0.45, gsap.from('.legal', { opacity: 0, duration: 1.4 }));
