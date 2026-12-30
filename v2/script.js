@@ -40,6 +40,8 @@ $$('.lm,.up').forEach(e=>inIO.observe(e));
 
 /* products menu */
 const top=$('.top'),pb=$('#prodBtn'),menu=$('#menu');
+/* the logo gets slightly smaller once the page scrolls */
+{const slim=()=>top.classList.toggle('slim',scrollY>(top.classList.contains('slim')?8:40));addEventListener('scroll',slim,{passive:true});slim()}
 let mt;const openMenu=o=>{clearTimeout(mt);top.classList.toggle('open',o);menu.inert=!o;pb.setAttribute('aria-expanded',o)};
 [pb,menu].forEach(e=>{e.addEventListener('pointerenter',ev=>ev.pointerType==='mouse'&&openMenu(true));e.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse'){clearTimeout(mt);mt=setTimeout(()=>openMenu(false),180)}})});
 let byMouse=false;pb.addEventListener('pointerdown',e=>byMouse=e.pointerType==='mouse');

@@ -227,3 +227,5 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;padding:0 0 12px}.pl
 legend{padding-bottom:36px}
 /* hero rating: a link to the reviews, with the same line hover as the header */
 a.rate{width:fit-content;position:relative}a.rate::before{content:"";position:absolute;inset:-14px -10px}a.rate .u{position:relative;padding:4px 0;margin:-4px 0;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1.5px no-repeat;transition:background-size .5s var(--soft)}a.rate:is(:hover,:focus-visible) .u{background-position:0 100%;background-size:100% 1.5px}
+/* sticky header: slightly smaller logo after scrolling (.82 = 82%) */
+.logo svg{transform-origin:0 78%;transition:transform .6s var(--soft)}.top.slim .logo svg{transform:scale(.82)}
