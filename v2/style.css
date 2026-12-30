@@ -6,7 +6,7 @@
 --u:clamp(.8px,.05787vw,1px);--m:clamp(.9px,.05787vw,1px);--f:clamp(.9px,.05787vw,1px);
 --h2:clamp(38px,3.935vw,68px);--h2s:clamp(34px,3.125vw,54px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:79px;background:var(--ivory)}
+html{scroll-behavior:smooth;scroll-padding-top:66px;background:var(--ivory)}
 body{margin:0;font:400 15px/1.4 Geist,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);background:var(--ivory);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{font-family:Moret,Georgia,serif;font-weight:400}h2{font-size:var(--h2);line-height:1;letter-spacing:-.025em}
@@ -42,7 +42,7 @@ em{font-style:normal}
 .open .prod{background:var(--cream)}.open .prod::after{opacity:1}
 .shoplink{margin-left:auto;font-size:14px;line-height:18px;transition:opacity .3s;font-weight:500;text-transform:uppercase;letter-spacing:.01em;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;margin-top:17px}
 .shoplink:hover{opacity:.65}
-.menu{position:absolute;left:calc(var(--side) + 184px);top:79px;width:calc(816*var(--m));height:calc(421*var(--m));padding:calc(16*var(--m));border-radius:0 20px 20px 20px;background:var(--cream);box-shadow:0 18px 40px #2a211a29;display:grid;grid-template:calc(274*var(--m)) 1fr/repeat(3,1fr);opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .25s,transform .35s var(--soft),visibility 0s .25s}
+.menu{position:absolute;left:calc(var(--side) + 184px);top:100%;width:calc(816*var(--m));height:calc(421*var(--m));padding:calc(16*var(--m));border-radius:0 20px 20px 20px;background:var(--cream);box-shadow:0 18px 40px #2a211a29;display:grid;grid-template:calc(274*var(--m)) 1fr/repeat(3,1fr);opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .25s,transform .35s var(--soft),visibility 0s .25s}
 .open .menu{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .4s var(--soft)}
 .shelf{grid-column:1/-1;position:relative;border-radius:12px;background:linear-gradient(#e3d5c5,#efe4d8 72%,#e9dccd 74%,#e2d3c2)}
 .shelf img{position:absolute;height:calc(271*var(--m));top:calc(10*var(--m));transform-origin:50% 90%;transition:opacity .35s,transform .7s var(--soft)}
@@ -103,8 +103,8 @@ button:disabled{cursor:default}.shot{color:inherit;position:relative;display:blo
 .say.has .t,.meet:has(.on) .eye{opacity:.24}.say.has .cap:not(.on) button{opacity:.35}
 
 /* Transform slides over Meet WildGut and grows to full width, tied to the scroll */
-.over{position:relative}.meet{position:sticky;top:min(79px,100svh - var(--mh,100svh))}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.trans{animation:grow linear both;animation-timeline:view(block 79px 0px);animation-range:entry 25% entry 100%}}}
+.over{position:relative}.meet{position:sticky;top:min(66px,100svh - var(--mh,100svh))}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.trans{animation:grow linear both;animation-timeline:view(block 66px 0px);animation-range:entry 25% entry 100%}}}
 /* --hold: how long the finished text stays alone before Transform arrives */
 .over{--hold:35svh}.trans{margin-top:var(--hold)}
 @keyframes grow{from{transform:scale(.95);border-radius:28px}}
@@ -229,3 +229,7 @@ legend{padding-bottom:36px}
 a.rate{width:fit-content;position:relative}a.rate::before{content:"";position:absolute;inset:-14px -10px}a.rate .u{position:relative;padding:4px 0;margin:-4px 0;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1.5px no-repeat;transition:background-size .5s var(--soft)}a.rate:is(:hover,:focus-visible) .u{background-position:0 100%;background-size:100% 1.5px}
 /* sticky header: slightly smaller logo after scrolling (.82 = 82%) */
 .logo svg{transform-origin:0 78%;transition:transform .6s var(--soft)}.top.slim .logo svg{transform:scale(.82)}
+/* sticky header: 79 px at the top of the page, 66 px after scrolling; the margin makes up the difference so the page never moves */
+.top,.nav,.nl,.shoplink{transition:height .6s var(--soft),margin .6s var(--soft),padding .6s var(--soft),opacity .35s}.top.slim{height:66px;margin-bottom:13px}.slim .nav{padding-top:14px}.slim .nl{height:52px}.slim .shoplink{margin-top:13px}
+/* narrow product cards: "Coming soon" sits under the ingredient tag instead of beside it */
+.soonp .shot{container-type:inline-size}@container(max-width:345px){.shot .soon{right:auto;left:20px;top:58px}}@media(min-width:901px){@container(max-width:380px){.shot .soon{right:auto;left:20px;top:58px}}}
